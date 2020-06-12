@@ -1,0 +1,31 @@
+# Workflow
+
+## Branches
+
+There are two main branches, `master` and `develop`.
+
+The `master` branch is always stable and can be used for CD.
+The `develop` branch is continuously deployed to a test instance at [velcom.aaaaaaah.de](https://velcom.aaaaaaah.de/).
+When the `develop` branch appears to be stable enough, the `master` branch is fast-forwarded to its current state.
+
+The `develop` branch is used for development roughly following GitHub flow:
+- Feature branches originate in the `develop` branch and are merged back into it via PRs.
+- It should be stable, but exceptions can be made in certain situations.
+
+# Conventions
+
+## Labels
+
+Labels should always be used in lowercase.
+The following labels can be used, if applicable:
+- `frontend`
+- `backend`
+- `runner`
+- `shared`
+- `meta` (configuring build tools, dependencies, ...)
+
+Commits should be labeled by prefixing the commit summary with one or more labels, for example:
+- `[runner] Always delete received benchrepo tar`
+- `[backend, runner] Do not set results when runner is reset on connect`
+
+Issues and PRs should not contain labels in the title like commits. Instead, they are labeled via GitHub.
