@@ -1,0 +1,1 @@
+Welcome to the VelCom wiki. Once pages are added, they might or might not get linked here.
