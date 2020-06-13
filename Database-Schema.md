@@ -5,24 +5,24 @@ the tracked git repositories.
 
 The database schema consists of the following seven tables:
 
-- repository
+- `repository`
   - Used to store basic information about tracked repositories
-- tracked_branch
+- `tracked_branch`
   - Used to store which branches of a stored repository are tracked
-- known_commit
+- `known_commit`
   - Used to store information about commits, especially their status in the queue
-- run
+- `run`
   - Used to store general information about benchmark runs
-- run_measurement
+- `run_measurement`
   - Used to store information about an individual mesaurement from a certain run
-- run_measurement_value
+- `run_measurement_value`
   - Used to store single measurement values collected from a measurement
-- repo_token
+- `repo_token`
   - Used to store authorization tokens for each repository
 
 # Each table in detail
 
-## repository
+## `repository`
 
 Stores basic information about tracked repositories.
 
@@ -35,7 +35,7 @@ CREATE TABLE repository
 );
 ```
 
-## tracked_branch
+## `tracked_branch`
 
 Stores which branches of a stored repository are tracked.
 
@@ -50,7 +50,7 @@ CREATE TABLE tracked_branch
 );
 ```
 
-## known_commit
+## `known_commit`
 
 Stores information about commits that were found by the `Listener`.
 
@@ -75,7 +75,7 @@ CREATE TABLE known_commit
 );
 ```
 
-## run
+## `run`
 
 Stores general information about benchmark runs.
 
@@ -93,7 +93,7 @@ CREATE TABLE run
 );
 ```
 
-## run_measurement
+## `run_measurement`
 
 Stores information about an individual measurement from a certain run.
 If the `error_message` field is null, no `run_measurement_value`
@@ -123,7 +123,7 @@ CREATE TABLE run_measurement
 );
 ```
 
-## run_measurement_value
+## `run_measurement_value`
 
 Stores single measurement values collected from a measurement.
 
@@ -137,7 +137,7 @@ CREATE TABLE run_measurement_value
 );
 ```
 
-## repo_token
+## `repo_token`
 
 Stores authorization tokens for each repository.
 
