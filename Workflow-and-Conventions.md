@@ -12,6 +12,18 @@ The `develop` branch is used for development roughly following GitHub flow:
 - Feature branches originate in the `develop` branch and are merged back into it via PRs.
 - It should be stable, but exceptions can be made in certain situations.
 
+## PRs
+
+PRs should originate from and merge back into the `develop` branch.
+
+They should stay open for at least one day (Mon-Fri) so that everyone has a chance to see it.
+
+## Documentation
+
+Whenever possible, document things in this wiki.
+Otherwise place the documentation in the `docs/` directory in the main repo.
+This might be necessary with files like the openapi specification.
+
 # Conventions
 
 ## Labels
