@@ -23,13 +23,27 @@ If the runner hasn't reconnected successfully within 10 minutes, the backend sho
 
 ## Initiating a connection
 
-The client initiates the connection with the backend.
+The client initiates the connection with the backend using the normal Websocket handshake.
+This initial request, that upgrades the connection from HTTP to the Websocket-Protocol contains an
+`Authorization: <runner token>` header (without the angle brackets). If this token is invalid the
+backend denies the connection attempt.
 
-This section will be expanded later.
+Performing authentication this early allows the backend to easily block invalid runners without wasting
+any resources allocating a persistent websocket connection and waiting for the client to authenticate itself.
+It also simplifies runner handling, as *every* connected runner is already properly authorized to execute
+benchmarks.  
+The HTTP headers are already encrypted by virtue of using wss/https.
 
 ## Ping
 
-This section will be filled in later.
+Ping messages are quite special as websockets send their packets in-order. If we were to send pings as
+normal packets, a large TAR file would block the ping packets for multiple seconds to minutes. This might
+cause the server or runner to detect a timeout and close the connection.
+
+To avoid this the websocket protocol has a special frame type for ping and pong messages. These are
+sent out-of-band and therefore do not conflict with normal frames, *if the other frames are not too big*.
+A large single frame may still block the ping from going through, so the backend is *required* to chunk their
+tar files appropriately.
 
 ## Commands
 
