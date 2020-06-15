@@ -1,13 +1,22 @@
-# Benchmark repo
+# Specification for the benchmark repo and benchmark script
+
+## Warning
+
+The JSON output format has been changed slightly compared to the old specification.
+In particular, the names of the keys for single measurements have been changed:
+* `"results"` → `"values"`
+* `"resultInterpretation"` → `"interpretation"`
+
+## Benchmark repo
 
 The benchmark repo is a git repository.
 It contains an executable called `bench` in its root directory.
 This executable is called the benchmark script.
 The benchmark repo may contain additional files and directories.
 
-# Benchmark script
+## Benchmark script
 
-## Executing the script
+### Executing the script
 When a benchmark run is performed, the benchmark script is run.
 The working directory in which the benchmark script is run is unspecified.
 
@@ -16,10 +25,8 @@ This path is either absolute or it is relative to the working directory in which
 
 Example:
 ```bash
-./bench.py ../path/to/repo/
+./bench.py ../my_little_compiler/
 ```
-
-## Return codes
 
 | Return code | Explanation |
 |-------------|-------------|
@@ -27,10 +34,79 @@ Example:
 | 1 | Internal script error |
 | 2 | Incorrect script usage |
 
-## Output
-
-The script should output its results on stdout.
-Nothing should be printed to stderr.
+The script should output its results on `stdout`.
+Nothing should be printed to `stderr`.
 The result is encoded in JSON.
 
-A more detailed description of the output format will be added later.
+### Output format
+
+If an error occurs that prevented the benchmark script from running successfully, this format should be used:
+```
+{
+    "error": <error_string>
+}
+```
+* `<error_string>` is a string describing the error.
+
+Otherwise, this format should be used:
+```
+{
+    <benchmark>: {
+        <metric>: <measurements>
+    }
+}
+```
+* `<benchmark>` and `<metric>` are the benchmark and metric names (as strings) for which the measurements were taken.
+* `<measurements>` is described by the following format.
+
+If an error occurred that prevented this set of measurements to be taken, this format should be used for `<measurements>`:
+```
+{
+    "error": <error_string>
+}
+```
+* `<error_string>` is a string describing the error.
+
+Otherwise, this format should be used for `<measurements>`:
+```
+{
+    "values": <values>,
+    "unit": <unit>,
+    "interpretation": <interpretation>,
+}
+```
+* `<values>` is an array containing the measured values as numbers. The values will be interpreted as 64 bit floating point.
+* `<unit>` is the name of the unit (as string) the values are in.
+* `<interpretation>` can be one of `"LESS_IS_BETTER"`, `"MORE_IS_BETTER"` or `"NEUTRAL"`.
+
+### Output format examples
+
+A successful run with two successful sets and one failed set of measurements:
+```json
+{
+    "build": {
+        "time": {
+            "values": [13.2, 15.12, 12.83, 13.74, 13.58],
+            "unit": "seconds",
+            "interpretation": "LESS_IS_BETTER"
+        },
+        "loc": {
+            "values": [3038],
+            "unit": "lines",
+            "interpretation": "NEUTRAL"
+        }
+    },
+    "run": {
+        "time": {
+            "error": "Program exited with error code 1"
+        }
+    }
+}
+```
+
+A failed run:
+```json
+{
+    "error": "Could not find makefile"
+}
+```
