@@ -25,7 +25,7 @@ This path is either absolute or it is relative to the working directory in which
 
 Example:
 ```bash
-./bench.py ../my_little_compiler/
+./bench ../my_little_compiler/
 ```
 
 | Return code | Explanation |
