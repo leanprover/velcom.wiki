@@ -71,7 +71,7 @@ This command should be sent frequently (e. g. every 10 seconds) by the backend.
 |------|------|-------------|
 | `name` | string | The runner's name |
 | `info` | string | A string containing additional information about the runner (e. g. system information) |
-| `bench_hash` | string | The current hash of the benchmark repo version the runner is using |
+| `bench_hash` | string | (Optional) The current hash of the benchmark repo version the runner is using |
 | `result_available` | bool | The result of the last run is available to download |
 | `state` | string | One of `"RUN"`, `"ABORT"` or `"IDLE"` according to the runner's current state |
 | `run_id` | string | (Optional) If the runner is executing a run for this backend, contains the corresponding run id |
