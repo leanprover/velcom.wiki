@@ -34,7 +34,7 @@ The following labels can be used, if applicable:
 - `backend`
 - `runner`
 - `shared`
-- `meta` (configuring build tools, dependencies, ...)
+- `meta`
 
 Commits should be labeled by prefixing the commit summary with one or more labels, for example:
 - `[runner] Always delete received benchrepo tar`
