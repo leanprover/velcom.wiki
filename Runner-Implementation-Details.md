@@ -2,6 +2,6 @@
 
 | Path | Description |
 |------|-------------|
-| `benchmark_repo/` | Contents of the current benchmark repo |
-| `benchmark_repo/` | Contents of the current benchmark repo |
+| `benchmark_repo/` | Contents of the benchmark repo |
+| `benchmark_repo_hash` | Current hash of the benchmark repo |
 | `current_task/` | Repo which is being benchmarked |
