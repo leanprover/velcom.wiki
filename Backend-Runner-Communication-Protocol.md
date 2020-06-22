@@ -100,7 +100,7 @@ If no result was available, this constitutes invalid behaviour and the connectio
 
 ## Client commands
 
-### `send_run`
+### `request_run`
 
 When the backend receives this command, it first replies normally.
 Depending on the reply, it then sends 0, 1 or 2 binary websocket packets containing uncompressed `.tar` files.
