@@ -30,11 +30,11 @@ This might be necessary with files like the openapi specification.
 
 Labels should always be used in lowercase.
 The following labels can be used, if applicable:
-- `frontend`
-- `backend`
-- `runner`
-- `shared`
-- `meta`
+- `frontend` (concerns the frontend)
+- `backend` (concerns the backend)
+- `runner` (concerns the runner)
+- `shared` (concerns the shared package)
+- `meta` (concerns dependencies and other build tool config files)
 
 Commits should be labeled by prefixing the commit summary with one or more labels, for example:
 - `[runner] Always delete received benchrepo tar`
