@@ -170,7 +170,7 @@ It is possible to run the backend *and* the frontend on a single port.
 3. Rebuild the frontend (`yarn build` in the frontend directory)
 4. Deploy the new frontend `dist` folder
 
-You can refer to [docs/nginx-site-single-port](docs/nginx-site-single-port) for
+You can refer to [docs/nginx-site-single-port](../tree/master/docs/nginx-site-single-port) for
 a working reference config.
 
 ## Configuring the web server
