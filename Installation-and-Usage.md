@@ -45,7 +45,7 @@ The tag of the image is `velcom-server:latest`.
 
 Now you need to actually configure and launch the server.
 
-1. Create a config directory to mount in the docker image
+1. Create a config directory to mount docker image
 2. Create a data directory to mount in the docker image
 3. Set up a configuration file by copying the `example_config.yml` to the
    created config directory
@@ -185,7 +185,7 @@ the files and directories `dist/Impressum.html`, `dist/css` and `dist/js`
 respectively.
 
 An example config for nginx that implements these rules can be found
-[in the `docs` directory](docs/nginx-site).
+[in the `docs` directory](../tree/master/docs/nginx-site).
 
 ## Cloning repositories via SSH
 
@@ -232,7 +232,7 @@ Ensure your web server is running and serving the `dist/` directory correctly.
 The backend provides a REST-API for communication with the frontend. This setup
 makes it easy to write small scripts to interact with the backend using tools
 like `curl`. For a complete overview of the available endpoints, see the API's
-[openapi documentation](docs/rest_api_openapi.yaml). It was created using
+[openapi documentation](../tree/master/docs/rest_api_openapi.yaml). It was created using
 [Stoplight Studio](https://stoplight.io/studio/), so if you want to import and
 view the API there, use the
 [stoplight studio version](docs/rest_api_stoplight_studio.yaml).
