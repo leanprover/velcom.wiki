@@ -35,6 +35,7 @@ The following labels can be used, if applicable:
 - `runner` (concerns the runner)
 - `shared` (concerns the shared package)
 - `meta` (concerns dependencies and other build tool config files)
+- `docs` (improvements or additions to documentation)
 
 Commits should be labeled by prefixing the commit summary with one or more labels, for example:
 - `[runner] Always delete received benchrepo tar`
