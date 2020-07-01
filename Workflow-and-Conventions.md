@@ -15,7 +15,8 @@ The `develop` branch is used for development roughly following GitHub flow:
 ## PRs
 
 PRs should originate from and merge back into the `develop` branch.
-They should stay open for at least one day (Mon-Fri) so that everyone has a chance to see it.
+They should stay open for at least one working day (Mon-Fri) so that everyone has a chance to see it.
+Before a PR is merged, it should be reviewed by at least one or two people, depending on the topic.
 Usually, a PR is merged by the initial author.
 
 ## Documentation
