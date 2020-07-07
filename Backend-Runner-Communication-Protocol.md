@@ -83,10 +83,13 @@ This command should be sent frequently (e. g. every 10 seconds) by the backend.
 |------|------|-------------|
 | `run_id` | string | The id of the run the data is for |
 | `success` | bool | Whether the runner successfully executed the bench script and could parse its output |
-| `result` | object | If `success` is `true`, the bench script's output as defined in the [specification](Benchmark-Repo-Specification) |
+| `result` | object | If `success` is `true`, the bench script's output (see below) |
 | `error` | string | If `success` is `false`, a string explaining what went wrong |
 
 If no result was available, this constitutes invalid behaviour and the connection should be closed.
+
+The `result` field does *not* follow the format from the [benchmark script output specification](Benchmark-Repo-Specification).
+Instead, it uses a format that is easier to serialize and deserialize.
 
 ### `clear_result`
 
