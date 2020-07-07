@@ -21,10 +21,24 @@ If the runner hasn't reconnected successfully within 10 minutes, the backend sho
 
 ## Initiating a connection
 
-The client initiates the connection with the backend using the normal Websocket handshake.
-This initial request, that upgrades the connection from HTTP to the Websocket-Protocol contains an
-`Authorization: <runner token>` header (without the angle brackets). If this token is invalid the
-backend denies the connection attempt.
+The client initiates the connection with the backend using the normal websocket handshake.
+This initial request contains three special required headers:
+
+| Name | Content | Description |
+|------|---------|-------------|
+| `Runner-Token` | the runner's token | If the token is invalid, the backend will deny the connection attempt. |
+| `Runner-Name` | the runner's unique name | If the name is not unique, the backend will deny the connection attempt. |
+| `Runner-Info` | the runner's system information | |
+
+If the server denied the connection attempt, its reply will include the following header:
+
+| Name | Content | Description |
+|------|---------|-------------|
+| `Runner-Deny` | either `TOKEN` or `NAME` | The reason why the connection was denied. |
+
+There may be situations where a runner has lost connection and is trying to reconnect, but the backend has not yet realized that the connection has been closed.
+In those situations, the runner's connection attempt may be rejected because its name is not unique.
+The affected runner may need to wait for a bit and try connecting again later.
 
 Performing authentication this early allows the backend to easily block invalid runners without wasting
 any resources allocating a persistent websocket connection and waiting for the client to authenticate itself.
@@ -54,7 +68,7 @@ There exist *no* commands that can be sent by both sides.
 The timeout for replies is 10 seconds.
 If no reply has been received within 10 seconds, this constitutes invalid behaviour and the connection must be closed.
 
-## Server commands
+## Backend commands
 
 The following schemata depict only the `<data>` part of the packet.
 
@@ -99,7 +113,17 @@ Instead, it uses a format that is easier to serialize and deserialize.
 
 If no result was available, this constitutes invalid behaviour and the connection should be closed.
 
-## Client commands
+### `abort_run`
+
+**Command data:** none
+
+**Reply data:** none
+
+This command is only effective if it was sent from the same backend that started the currently running run.
+If it was sent from a different backend or no run is currently active, this command should be ignored.
+The command should also be ignored if the server is still transmitting the next task's `tar` file.
+
+## Runner commands
 
 ### `request_run`
 
