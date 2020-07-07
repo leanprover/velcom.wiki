@@ -1,5 +1,3 @@
-# Protocol for Backend-Runner Communication
-
 The protocol is based on sending JSON packets and `.tar` files across a websocket connection.
 Packets can be either commands or command replies.
 
