@@ -40,6 +40,6 @@ The following labels can be used, if applicable:
 
 Commits should be labeled by prefixing the commit summary with one or more labels, for example:
 - `[runner] Always delete received benchrepo tar`
-- `[backend, runner] Do not set results when runner is reset on connect`
+- `[backend,runner] Do not set results when runner is reset on connect`
 
 Issues and PRs should not contain labels in the title like commits. Instead, they are labeled via GitHub.
