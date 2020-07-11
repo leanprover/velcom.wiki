@@ -59,25 +59,29 @@ Otherwise, this format should be used:
 * `<benchmark>` and `<metric>` are the benchmark and metric names (as strings) for which the measurements were taken.
 * `<measurements>` is described by the following format.
 
+If the measurement was taken successfully, this format should be used for `<measurements>`:
+```
+{
+    "unit": <unit>,
+    "interpretation": <interpretation>,
+    "values": <values>
+}
+```
+* `<unit>` is the name of the unit (as string) the values are in.
+* `<interpretation>` can be one of `"LESS_IS_BETTER"`, `"MORE_IS_BETTER"` or `"NEUTRAL"`.
+* `<values>` is an array containing the measured values as numbers. The values will be interpreted as 64 bit floating point.
+
 If an error occurred that prevented this set of measurements to be taken, this format should be used for `<measurements>`:
 ```
 {
+    "unit": <unit>,
+    "interpretation": <interpretation>,
     "error": <error_string>
 }
 ```
-* `<error_string>` is a string describing the error.
-
-Otherwise, this format should be used for `<measurements>`:
-```
-{
-    "values": <values>,
-    "unit": <unit>,
-    "interpretation": <interpretation>,
-}
-```
-* `<values>` is an array containing the measured values as numbers. The values will be interpreted as 64 bit floating point.
 * `<unit>` is the name of the unit (as string) the values are in.
 * `<interpretation>` can be one of `"LESS_IS_BETTER"`, `"MORE_IS_BETTER"` or `"NEUTRAL"`.
+* `<error_string>` is a string describing the error.
 
 ### Output format examples
 
