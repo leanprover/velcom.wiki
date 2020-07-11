@@ -7,6 +7,8 @@ In particular, the names of the keys for single measurements have been changed:
 * `"results"` → `"values"`
 * `"resultInterpretation"` → `"interpretation"`
 
+Also, the unit and interpretation are now required even if a measurement failed.
+
 ## Benchmark repo
 
 The benchmark repo is a git repository.
