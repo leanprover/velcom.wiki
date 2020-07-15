@@ -102,6 +102,12 @@ command assumes you are in the base directory of the `velcom` repo.
 $ echo 'VUE_APP_BASE_URL="https://domain.com:8080"' > frontend/.env.production.local
 ```
 
+If the frontend is served on a subpath, e.g. `domain.com/velcom/`, you will need to
+adjust the `BASE_URL` env variable:
+```
+$ echo 'BASE_URL="/velcom/"' >> frontend/.env.production.local
+```
+
 Clone the repo and use `make` to build the backend and frontend.
 
 ```
