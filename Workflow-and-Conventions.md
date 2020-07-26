@@ -43,3 +43,16 @@ Commits should be labeled by prefixing the commit summary with one or more label
 - `[backend,runner] Do not set results when runner is reset on connect`
 
 Issues and PRs should not contain labels in the title like commits. Instead, they are labeled via GitHub.
+
+## Code style
+
+This is an attempt at providing instructions for reproducible code autoformatting in intellij.
+
+1. Import the [google style](https://github.com/google/styleguide/blob/gh-pages/intellij-java-google-style.xml) as project style
+2. Spacing
+    1. Enable tabs and smart tabs
+    2. Set the continuation indentation to 2
+3. JavaDoc
+    1. Disable `Align parameter descriptions` and `Align thrown exception descriptions`
+    2. Enable `Indent continuation lines`
+4. Enable `Optimize imports`
