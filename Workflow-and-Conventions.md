@@ -49,10 +49,13 @@ Issues and PRs should not contain labels in the title like commits. Instead, the
 This is an attempt at providing instructions for reproducible code autoformatting in intellij.
 
 1. Import the [google style](https://github.com/google/styleguide/blob/gh-pages/intellij-java-google-style.xml) as project style
-2. Spacing
+2. Editor > General
+    1. Enable `Ensure an empty line at the end of a file on Save`
+3. Editor > Code editing
+    1. Enable `Imports optimization`
+4. Editor > Code style > Java > Tabs and Indents
     1. Enable tabs and smart tabs
     2. Set the continuation indentation to 2
-3. JavaDoc
+5. Editor > Code style > Java > JavaDoc
     1. Disable `Align parameter descriptions` and `Align thrown exception descriptions`
     2. Enable `Indent continuation lines`
-4. Enable `Optimize imports`
