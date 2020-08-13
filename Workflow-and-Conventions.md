@@ -2,19 +2,19 @@
 
 ## Branches
 
-There are two main branches, `master` and `develop`.
+There are two main branches, `main` and `stable`.
 
-The `master` branch is always stable and can be used for CD.
-The `develop` branch is continuously deployed to a test instance at [velcom.aaaaaaah.de](https://velcom.aaaaaaah.de/).
-When the `develop` branch appears to be stable enough, the `master` branch is fast-forwarded to its current state.
+The `stable` branch is always stable and can be used for CD.
+The `main` branch is continuously deployed to a test instance at [velcom.aaaaaaah.de](https://velcom.aaaaaaah.de/).
+When the `main` branch appears to be stable enough, the `stable` branch is fast-forwarded to its current state.
 
-The `develop` branch is used for development roughly following GitHub flow:
-- Feature branches originate in the `develop` branch and are merged back into it via PRs.
+The `main` branch is used for development roughly following GitHub flow:
+- Feature branches originate in the `main` branch and are merged back into it via PRs.
 - It should be stable, but exceptions can be made in certain situations.
 
 ## PRs
 
-PRs should originate from and merge back into the `develop` branch.
+PRs should originate from and merge back into the `main` branch.
 They should stay open for at least one working day (Mon-Fri) so that everyone has a chance to see it.
 Before a PR is merged, it should be reviewed by at least one or two people, depending on the topic.
 Usually, a PR is merged by the initial author.
