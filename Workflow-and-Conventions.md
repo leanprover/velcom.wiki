@@ -51,8 +51,7 @@ This is an attempt at providing instructions for reproducible code autoformattin
 1. Import the [google style](https://github.com/google/styleguide/blob/gh-pages/intellij-java-google-style.xml) as project style
 2. Editor > General
     1. Enable `Ensure an empty line at the end of a file on Save`
-3. Editor > Code editing
-    1. Enable `Imports optimization`
+3. Enable `Optimize imports` when formatting files
 4. Editor > Code style > Java > Tabs and Indents
     1. Enable tabs and smart tabs
     2. Set the continuation indentation to 2
