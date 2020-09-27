@@ -271,7 +271,7 @@ needs quite easily and might serve as a nice starting point.
 ## Public Monitoring instance
 
 There is a public instance of Pseumonitor running at
-[https://velcom.aaaaaaah.de:667](https://velcom.aaaaaaah.de:667/d/rKedptwWk/velcom-dashboard?orgId=1&refresh=30s).
+[https://velcom.aaaaaaah.de:666](https://velcom.aaaaaaah.de:666/d/rKedptwWk/velcom-dashboard?orgId=1&refresh=30s).
 The username is `admin` and the password is `Aaaaaaah`. The Grafana instance
 currently features a single dashboard displaying server health metrics (CPU
 usage, disk space) and application information (Heap usage, requests, response
